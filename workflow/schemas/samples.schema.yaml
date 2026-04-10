@@ -1,0 +1,19 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://json-schema.org/draft/2020-12/schema"
+
+description: Entry in illumina samplesheet
+properties:
+  sample_name:
+    type: string
+    description: sample name/identifier
+  fastq_r1:
+    type: string
+    description: sample location
+  fastq_r2:
+    type: string
+    description: sample location
+
+required:
+  - sample_name
+  - fastq_r1
+  - fastq_r2

@@ -1,0 +1,22 @@
+executor: slurm
+
+default-resources:
+  slurm_partition: "cpu"
+  slurm_account: "dla_mm"
+  mem: "2G"
+  runtime: "30m"
+
+restart-times: 0
+latency-wait: 60
+jobs: "unlimited"
+keep-going: True
+rerun-incomplete: True
+keep-incomplete: True
+printshellcmds: False
+scheduler: greedy
+use-conda: True
+
+set-resources:
+  fastp:
+    mem: "2G"
+    runtime: "30m"

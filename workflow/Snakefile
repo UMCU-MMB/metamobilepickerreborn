@@ -1,0 +1,20 @@
+from snakemake.utils import min_version
+
+min_version("9.6")
+
+
+configfile: "config/config.yaml"
+
+
+include: "rules/common.smk"
+include: "rules/qc.smk"
+
+rule all:
+    input:
+        collect(
+            [
+                "results/{sample}/01_qc/hostile/{sample}_clean_r1.fastq.gz",
+                "results/{sample}/01_qc/hostile/{sample}_clean_r2.fastq.gz",
+            ],
+            sample=SAMPLES,
+        ),

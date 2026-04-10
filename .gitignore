@@ -1,0 +1,16 @@
+.DS_Store
+.snakemake
+.bash_history
+.cache*/*
+.pki*/*
+
+resources/*
+workflow/envs/.*
+data/*
+benchmarks*/*
+logs*/*
+results*/*
+
+# pixi environments
+.pixi
+*.egg-info
