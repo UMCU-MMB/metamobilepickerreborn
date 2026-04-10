@@ -1,1 +1,3 @@
-samplesheet: "config/test_samples.csv"
+samplesheet: "config/pc_test_samples.csv"
+
+hostile_index: "/home/dogukan/work/metamobilepickerreborn/resources/human-t2t-hla/human-t2t-hla"

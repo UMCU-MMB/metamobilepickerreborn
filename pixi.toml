@@ -1,0 +1,19 @@
+[workspace]
+authors = ["bayraktar1 <93921512+bayraktar1@users.noreply.github.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "metamobilepickerreborn"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+snakemake = ">=9.19.0,<10"
+conda = ">=26.3.1,<27"
+pip = ">=26.0.1,<27"
+
+[pypi-dependencies]
+snakemake-executor-plugin-slurm = ">=2.6.0, <3"
+snakefmt = ">=1.0.0, <2"
+yamllint = ">=1.38.0, <2"
+ruff = ">=0.15.10, <0.16"
