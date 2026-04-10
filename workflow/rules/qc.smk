@@ -3,10 +3,10 @@ rule fastp:
         r1=lookup(query="sample_name == '{sample}'", within=samples, cols="r1"),
         r2=lookup(query="sample_name == '{sample}'", within=samples, cols="r2"),
     output:
-        r1="results/{sample}/01_fastp/fastp/{sample}_trim_r1.fastq.gz",
-        r2="results/{sample}/01_fastp/fastp/{sample}_trim_r2.fastq.gz",
-        html="results/{sample}/01_fastp/fastp/{sample}.html",
-        json="results/{sample}/01_fastp/fastp/{sample}.json",
+        r1=temp("results/{sample}/01_fastp/{sample}_trim_r1.fq.gz"),
+        r2=temp("results/{sample}/01_fastp/{sample}_trim_r2.fq.gz"),
+        html="results/{sample}/01_fastp/{sample}.html",
+        json="results/{sample}/01_fastp/{sample}.json",
     log:
         "logs/fastp/{sample}.log",
     conda:
@@ -25,8 +25,8 @@ rule hostile:
         r1=rules.fastp.output.r1,
         r2=rules.fastp.output.r2,
     output:
-        r1="results/{sample}/02_hostile/hostile/{sample}_r1_clean.fastq.gz",
-        r2="results/{sample}/02_hostile/hostile/{sample}_r2_clean.fastq.gz",
+        r1="results/{sample}/02_hostile/{sample}_clean_r1.fq.gz",
+        r2="results/{sample}/02_hostile/{sample}_clean_r2.fq.gz",
     params:
         index=config["hostile_index"],
     log:

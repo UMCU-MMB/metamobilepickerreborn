@@ -15,5 +15,5 @@ properties:
 
 required:
   - sample_name
-  - fastq_r1
-  - fastq_r2
+  - r1
+  - r2 
