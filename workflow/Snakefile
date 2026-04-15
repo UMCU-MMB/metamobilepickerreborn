@@ -15,7 +15,7 @@ rule all:
     input:
         collect(
             [
-                "results/{sample}/03_metaspades/{sample}.fa"
+                "results/{sample}/04_anvio_reformat/{sample}.fa"
             ],
             sample=SAMPLES,
         ),
