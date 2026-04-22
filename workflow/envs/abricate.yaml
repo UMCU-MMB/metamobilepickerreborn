@@ -1,0 +1,7 @@
+name: abricate
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- abricate 1.4.0

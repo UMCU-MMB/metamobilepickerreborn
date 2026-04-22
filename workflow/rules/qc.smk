@@ -27,8 +27,6 @@ rule hostile:
     output:
         r1="results/{sample}/02_hostile/{sample}_clean_r1.fq.gz",
         r2="results/{sample}/02_hostile/{sample}_clean_r2.fq.gz",
-    params:
-        index=config["hostile_index"],
     log:
         "logs/hostile/{sample}.log",
     shadow:
@@ -36,6 +34,8 @@ rule hostile:
     conda:
         "../envs/qc.yaml"
     threads: 10
+    params:
+        index=config["hostile_index"],
     shell:
         """
         (

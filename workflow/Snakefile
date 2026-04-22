@@ -9,13 +9,19 @@ configfile: "config/config.yaml"
 include: "rules/common.smk"
 include: "rules/qc.smk"
 include: "rules/assembly.smk"
+include: "rules/classify.smk"
 
 
 rule all:
     input:
         collect(
             [
-                "results/{sample}/04_anvio_reformat/{sample}.fa"
+                "results/{sample}/04_anvio_reformat/{sample}_re.fa",
+                "results/{sample}/05_plasclass/{sample}_plasclass.tsv",
+                "results/{sample}/05_isescan/{sample}_isescan.tsv",
+                "results/{sample}/05_prodigal/{sample}_prodigal.fa",
+                "results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
+                "results/{sample}/05_abricate/{sample}_resfinder.csv",
             ],
             sample=SAMPLES,
         ),
