@@ -39,3 +39,26 @@ rule anvio_reformat:
         anvi-script-reformat-fasta --simplify-names -o {output.fa} -r {output.fa_keys} -l 1000 {input.fa}
         ) >{log} 2>&1
         """
+
+
+rule readmapping:
+    input:
+        fa=rules.anvio_reformat.output.fa,
+        r1=rules.fastp.output.r1,
+        r2=rules.fastp.output.r2,
+    output:
+        bam="results/{sample}/04_mapreads/{sample}.bam",
+    log:
+        "logs/readmapping/{sample}.log",
+    shadow:
+        "shallow"
+    conda:
+        "../envs/align.yaml"
+    threads: 16
+    shell:
+        """
+        (
+        bwa index {input.fa}
+        bwa mem -t {threads} {input.fa} {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o {output.bam} 
+        ) >{log} 2>&1
+        """

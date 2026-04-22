@@ -3,8 +3,8 @@ rule fastp:
         r1=lookup(query="sample_name == '{sample}'", within=samples, cols="r1"),
         r2=lookup(query="sample_name == '{sample}'", within=samples, cols="r2"),
     output:
-        r1=temp("results/{sample}/01_fastp/{sample}_trim_r1.fq.gz"),
-        r2=temp("results/{sample}/01_fastp/{sample}_trim_r2.fq.gz"),
+        r1="results/{sample}/01_fastp/{sample}_trim_r1.fq.gz",
+        r2="results/{sample}/01_fastp/{sample}_trim_r2.fq.gz",
         html="results/{sample}/01_fastp/{sample}.html",
         json="results/{sample}/01_fastp/{sample}.json",
     log:
