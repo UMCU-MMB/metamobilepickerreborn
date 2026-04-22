@@ -1,3 +1,5 @@
+---
 samplesheet: "config/pc_test_samples.csv"
-
 hostile_index: "/home/dogukan/work/metamobilepickerreborn/resources/human-t2t-hla/human-t2t-hla"
+plasclass_cutoff: 0.8
+deepvirfinder_cutoff: 0.95

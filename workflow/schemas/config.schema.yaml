@@ -4,6 +4,19 @@ properties:
   samplesheet:
     type: string
     description: sample name/identifier
+  hostile_index:
+    type: string
+    description: Path to directory containing hostile index
+  plasclass_cutoff:
+    type: number
+    description: cutoff value for plasclass 
+  deepvirfinder_cutoff:
+    type: number
+    description: cutoff value for deepvirfinder
+
 
 required:
   - samplesheet
+  - hostile_index
+  - plasclass_cutoff
+  - deepvirfinder_cutoff 
