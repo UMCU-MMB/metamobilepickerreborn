@@ -80,6 +80,8 @@ rule deepvirfinder:
         deepvir_dir="resources/",
     output:
         tsv="results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
+    params:
+        cutoff=config["deepvirfinder_cutoff"],
     log:
         "logs/deepvirfinder/{sample}.log",
     shadow:
@@ -87,8 +89,6 @@ rule deepvirfinder:
     conda:
         "../envs/deepvirfinder.yaml"
     threads: 8
-    params:
-        cutoff=config["deepvirfinder_cutoff"],
     shell:
         """
         (
