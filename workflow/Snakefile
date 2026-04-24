@@ -16,8 +16,7 @@ rule all:
     input:
         collect(
             [
-                "results/{sample}/04_anvio_reformat/{sample}_re.fa",
-                "results/{sample}/04_mapreads/{sample}.bam",
+                "results/{sample}/04_anviodb/{sample}_contigs.db",
                 "results/{sample}/05_plasclass/{sample}_plasclass.tsv",
                 "results/{sample}/05_isescan/{sample}_isescan.tsv",
                 "results/{sample}/05_prodigal/{sample}_prodigal.fa",

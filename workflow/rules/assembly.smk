@@ -62,3 +62,35 @@ rule readmapping:
         bwa mem -t {threads} {input.fa} {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o {output.bam} 
         ) >{log} 2>&1
         """
+
+
+rule anvio_database:
+    input:
+        fa=rules.anvio_reformat.output.fa,
+        bam=rules.readmapping.output.bam,
+    output:
+        contig_db="results/{sample}/04_anviodb/{sample}_contigs.db",
+        aux_db="results/{sample}/04_anviodb/{sample}_auxilary_data.db",
+        profile_db="results/{sample}/04_anviodb/{sample}_profile.db",
+    log:
+        "logs/anvio_database/{sample}.log",
+    shadow:
+        "shallow"
+    conda:
+        "../envs/anvio.yaml"
+    threads: 16
+    shell:
+        """
+        (
+        cp {input.bam} temp.bam
+        anvi-init-bam temp.bam -o temp_anvio.bam
+
+        anvi-gen-contigs-database -f {input.fa} -o temp_contig.db -n '{wildcards.sample} contigdb' -T {threads}
+        anvi-run-hmms -c temp_contig.db --num-threads {threads}
+        anvi-profile -i temp_anvio.bam -c temp_contig.db --cluster-contigs -T {threads} --output-dir temp_profile_outdir
+
+        mv temp_contig.db {output.contig_db}
+        mv temp_profile_outdir/AUXILIARY-DATA.db {output.aux_db}
+        mv temp_profile_outdir/PROFILE.db {output.profile_db}
+        ) >{log} 2>&1
+        """
