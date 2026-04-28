@@ -13,8 +13,6 @@ rule plasclass:
     conda:
         "../envs/classify.yaml"
     threads: 8
-    params:
-        cutoff=config["plasclass_cutoff"],
     shell:
         """
         (
