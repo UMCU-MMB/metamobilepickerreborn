@@ -17,6 +17,7 @@ rule all:
         collect(
             [
                 "results/{sample}/04_anviodb/{sample}_contigs.db",
+                "results/{sample}/04_mapreads/{sample}_coverage.tsv",
                 "results/{sample}/05_plasclass/{sample}_plasclass.tsv",
                 "results/{sample}/05_isescan/{sample}_isescan.tsv",
                 "results/{sample}/05_prodigal/{sample}_prodigal.fa",

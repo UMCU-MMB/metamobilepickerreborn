@@ -48,6 +48,7 @@ rule readmapping:
         r2=rules.fastp.output.r2,
     output:
         bam="results/{sample}/04_mapreads/{sample}.bam",
+        coverage="results/{sample}/04_mapreads/{sample}_coverage.tsv",
     log:
         "logs/readmapping/{sample}.log",
     shadow:
@@ -59,7 +60,10 @@ rule readmapping:
         """
         (
         bwa index {input.fa}
-        bwa mem -t {threads} {input.fa} {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o {output.bam} 
+        bwa mem -t {threads} {input.fa} {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o temp.bam 
+        samtools index temp.bam
+        samtools coverage temp.bam > {output.coverage}
+        mv temp.bam {output.bam}
         ) >{log} 2>&1
         """
 
