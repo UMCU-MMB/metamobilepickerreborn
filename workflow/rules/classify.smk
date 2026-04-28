@@ -129,7 +129,6 @@ rule combine_annotations:
         isescan=rules.isescan.output.tsv,
         plasclass=rules.plasclass.output.tsv,
         resfinder=rules.abricate.output.csv,
-        prodigal=rules.prodigal.output.fa,
     output:
         annotation_table="results/{sample}/06_combined_annot/{sample}_MMPR.out",
     log:
