@@ -52,8 +52,21 @@ def parse_args(argv=None) -> argparse.Namespace:
         required=False,
     )
     parser.add_argument(
-        "--output",
-        help="name of output file",
+        "--amr_cutoff",
+        help="Number of AMR hits required for a contig to pass",
+        type=int,
+        default=0,
+        required=False,
+    )
+    parser.add_argument(
+        "--filtered",
+        help="name of filtered output file",
+        type=str,
+        required=True,
+    )
+    parser.add_argument(
+        "--unfiltered",
+        help="name of unfiltered output file",
         type=str,
         required=True,
     )
@@ -77,7 +90,7 @@ def make_contig() -> Dict:
         "plasmid_score": None,
         "phage_score": None,
         "abricate_hits": defaultdict(lambda: defaultdict(list)),
-        "isescan_hits": defaultdict(list),
+        "isescan_hits": defaultdict(lambda: defaultdict(list)),
     }
 
 
@@ -154,23 +167,46 @@ def parse_ise(contigs: defaultdict, file_path: Path) -> defaultdict:
         content.readline()  # skip header
         for line in content:
             line = line.strip().split("\t")
-            name = line[0]
+            contig_name = line[0]
             ise_name = line[2]
-            is_start = line[3]
-            is_stop = line[4]
-            # TODO double check this logic
-            if (
-                int(contigs[name]["alignment"]["length"]) - int(is_stop) > 200
-                or int(is_start) > 200
-            ):
-                contigs[name]["isescan_hits"][ise_name].append(
-                    {
-                        "start": is_start,
-                        "end": is_stop,
-                        "strand": line[17],
-                        "type": line[21],
-                    }
-                )
+            contigs[contig_name]["isescan_hits"][ise_name] = {
+                "start": line[3], "end": line[4], "strand": line[17], "type": line[21]}
+    return contigs
+
+
+def filter_contigs(contigs: defaultdict, amr_cutoff: int = 0) -> defaultdict:
+    failed_contigs = []
+    for key, value in contigs.items():
+        plasmid_score = contigs[key]["plasmid_score"]
+        phage_score = contigs[key]["phage_score"]
+        ise_count = len(contigs[key]["isescan_hits"])
+
+        # Count AMR hits across all databases
+        # DOES NOT COUNT DUPLICATES WITHIN A DATABASE!!
+        databases = contigs[key]["abricate_hits"].keys()
+        amr_count = 0
+        for database in databases:
+            for gene in contigs[key]["abricate_hits"][database]:
+                amr_count += 1
+
+        if amr_count < amr_cutoff:
+            failed_contigs.append(key)
+        elif plasmid_score is None and phage_score is None and ise_count == 0:
+            failed_contigs.append(key)
+        elif ise_count == 1:
+            # if there is only 1 IS the contig should contain atleast 200bp
+            # outside of the IS
+            contig_size = int(contigs[key]["alignment"]["length"])
+
+            ise = list(contigs[key]["isescan_hits"].keys())[0]
+            is_start = int(contigs[key]["isescan_hits"][ise]["start"])
+            is_end = int(contigs[key]["isescan_hits"][ise]["end"])
+            right_flank_size = contig_size - is_end
+            if right_flank_size < 200 and is_start < 200:
+                failed_contigs.append(key)
+
+    for contig_name in failed_contigs:
+        del contigs[contig_name]
     return contigs
 
 
@@ -187,8 +223,13 @@ def main():
     contigs_abricate = parse_abricate(contigs_phage, args.abricate)
     contigs_ise = parse_ise(contigs_abricate, args.isescan)
 
-    with open(args.output, "w") as f:
+    with open(args.unfiltered, "w") as f:
         json.dump(contigs_ise, f, indent=4)
+
+    contigs_filtered = filter_contigs(contigs_ise, args.amr_cutoff)
+
+    with open(args.filtered, "w") as f:
+        json.dump(contigs_filtered, f, indent=4)
 
 
 if __name__ == "__main__":

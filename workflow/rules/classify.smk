@@ -127,11 +127,13 @@ rule combine_annotations:
         plasclass=rules.plasclass.output.tsv,
         resfinder=rules.abricate.output.csv,
     output:
-        json="results/{sample}/06_MGE/{sample}_MMPR.json",
+        filtered_json="results/{sample}/06_MGE/{sample}_MMPR_filtered.json",
+        unfiltered_json="results/{sample}/06_MGE/{sample}_MMPR_unfiltered.json",
     params:
         snake_dir=workflow.basedir,
         deepvirf_cutoff=config["deepvirfinder_cutoff"],
         plasclass_cutoff=config["plasclass_cutoff"],
+        uniq_amr_cutoff=config["uniq_amr_cutoff"],
     log:
         "logs/combine_annotations/{sample}.log",
     shell:
@@ -145,6 +147,8 @@ rule combine_annotations:
                 --abricate {input.resfinder} \
                 --phage_cutoff {params.deepvirf_cutoff} \
                 --plasmid_cutoff {params.plasclass_cutoff} \
-                --output {output.json}
+                --amr_cutoff {params.uniq_amr_cutoff} \
+                --filtered {output.filtered_json} \
+                --unfiltered {output.unfiltered_json}
         ) >{log} 2>&1
         """

@@ -23,7 +23,7 @@ rule all:
                 "results/{sample}/05_prodigal/{sample}_prodigal.fa",
                 "results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
                 "results/{sample}/05_abricate/{sample}_resfinder.csv",
-                "results/{sample}/06_MGE/{sample}_MMPR.json",
+                "results/{sample}/06_MGE/{sample}_MMPR_filtered.json",
             ],
             sample=SAMPLES,
         ),
