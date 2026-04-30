@@ -4,8 +4,6 @@ rule plasclass:
         fa=rules.anvio_reformat.output.fa,
     output:
         tsv="results/{sample}/05_plasclass/{sample}_plasclass.tsv",
-    params:
-        cutoff=config["plasclass_cutoff"],
     log:
         "logs/plasclass/{sample}.log",
     shadow:
@@ -17,7 +15,7 @@ rule plasclass:
         """
         (
         classify_fasta.py -f {input.fa} -o temp.tsv -p {threads}
-        awk '{{if($2 > {params.cutoff}){{print $0}}}}' temp.tsv > {output.tsv}
+        mv temp.tsv {output.tsv}
         ) >{log} 2>&1
         """
 
@@ -78,8 +76,6 @@ rule deepvirfinder:
         deepvir_dir="resources/",
     output:
         tsv="results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
-    params:
-        cutoff=config["deepvirfinder_cutoff"],
     log:
         "logs/deepvirfinder/{sample}.log",
     shadow:
@@ -94,7 +90,7 @@ rule deepvirfinder:
         {input.deepvir_dir}/DeepVirFinder/dvf.py -i temp.fa -o . -l 1000 -c {threads}
 
         if [ -e "temp.fa_gt1000bp_dvfpred.txt"  ]; then
-            awk '{{if($3 > {params.cutoff}){{print $0}}}}' temp.fa_gt1000bp_dvfpred.txt > {output.tsv}
+            mv temp.fa_gt1000bp_dvfpred.txt {output.tsv}
         else
             echo "No phages were found"
             touch {output.tsv}
@@ -125,17 +121,30 @@ rule abricate:
 
 rule combine_annotations:
     input:
+        cov_stats=rules.readmapping.output.coverage,
         deepvirfinder=rules.deepvirfinder.output.tsv,
         isescan=rules.isescan.output.tsv,
         plasclass=rules.plasclass.output.tsv,
         resfinder=rules.abricate.output.csv,
     output:
-        annotation_table="results/{sample}/06_combined_annot/{sample}_MMPR.out",
+        json="results/{sample}/06_MGE/{sample}_MMPR.json",
+    params:
+        snake_dir=workflow.basedir,
+        deepvirf_cutoff=config["deepvirfinder_cutoff"],
+        plasclass_cutoff=config["plasclass_cutoff"],
     log:
         "logs/combine_annotations/{sample}.log",
     shell:
-        """ 
+        """
         (
-        python scripts/output_construction.py {params.sample} {params.outdir} > {output.final} 
+        python {params.snake_dir}/scripts/mge.py \
+                --coverage {input.cov_stats} \
+                --plasclass {input.plasclass} \
+                --isescan {input.isescan} \
+                --deepvirfinder {input.deepvirfinder} \
+                --abricate {input.resfinder} \
+                --phage_cutoff {params.deepvirf_cutoff} \
+                --plasmid_cutoff {params.plasclass_cutoff} \
+                --output {output.json}
         ) >{log} 2>&1
         """
