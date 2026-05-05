@@ -16,14 +16,32 @@ rule all:
     input:
         collect(
             [
-                "results/{sample}/04_anviodb/{sample}_contigs.db",
-                "results/{sample}/04_mapreads/{sample}_coverage.tsv",
-                "results/{sample}/05_plasclass/{sample}_plasclass.tsv",
-                "results/{sample}/05_isescan/{sample}_isescan.tsv",
-                "results/{sample}/05_prodigal/{sample}_prodigal.fa",
-                "results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
-                "results/{sample}/05_abricate/{sample}_resfinder.csv",
-                "results/{sample}/06_MGE/{sample}_MMPR_filtered.json",
+
+                "results/{sample}/01_qc/{sample}_clean_r1.fq.gz",
+                "results/{sample}/01_qc/{sample}_clean_r2.fq.gz",
+                "results/{sample}/03_anvio_downstream/{sample}_contigs.db",
+                "results/{sample}/05_MGE/{sample}_MMPR_filtered.json",
             ],
             sample=SAMPLES,
         ),
+
+
+rule multiqc:
+    input:
+        collect(
+            [
+            ],
+            sample=SAMPLES,
+            stage=["pre_QC", "post_QC"],
+        ),
+        config="config/multiqc_config.yaml",
+    output:
+        "results/multiqc/multiqc.html",
+        directory("results/multiqc/qc_data/multiqc_data"),
+    params:
+        extra="--verbose",
+    log:
+        "logs/multiqc/multiqc.log",
+    wrapper:
+        "v7.9.0/bio/multiqc"
+

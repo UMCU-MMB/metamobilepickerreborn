@@ -3,7 +3,7 @@ rule metaspades:
         r1=rules.hostile.output.r1,
         r2=rules.hostile.output.r2,
     output:
-        fa="results/{sample}/03_metaspades/{sample}.fa",
+        fa=temp("results/{sample}/02_assembly/{sample}.fa"),
     log:
         "logs/metaspades/{sample}.log",
     shadow:
@@ -24,8 +24,8 @@ rule anvio_reformat:
     input:
         fa=rules.metaspades.output.fa,
     output:
-        fa="results/{sample}/04_anvio_reformat/{sample}_re.fa",
-        fa_keys="results/{sample}/04_anvio_reformat/{sample}_keys.tsv",
+        fa=temp("results/{sample}/02_assembly/{sample}_re.fa"),
+        fa_keys="results/{sample}/02_assembly/{sample}_keys.tsv",
     log:
         "logs/anvio_reformat/{sample}.log",
     shadow:
@@ -44,23 +44,24 @@ rule anvio_reformat:
 rule readmapping:
     input:
         fa=rules.anvio_reformat.output.fa,
-        r1=rules.fastp.output.r1,
-        r2=rules.fastp.output.r2,
+        r1=rules.hostile.output.r1,
+        r2=rules.hostile.output.r2,
     output:
-        bam="results/{sample}/04_mapreads/{sample}.bam",
-        coverage="results/{sample}/04_mapreads/{sample}_coverage.tsv",
+        bam=temp("results/{sample}/02_assembly/{sample}.bam"),
+        coverage=temp("results/{sample}/02_assembly/{sample}_coverage.tsv"),
     log:
         "logs/readmapping/{sample}.log",
     shadow:
         "shallow"
     conda:
         "../envs/align.yaml"
-    threads: 16
+    threads: 8
     shell:
         """
         (
-        bwa index {input.fa}
-        bwa mem -t {threads} {input.fa} {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o temp.bam 
+        cp {input.fa} temp.fa
+        bwa index temp.fa
+        bwa mem -t {threads} temp.fa {input.r1} {input.r2} | samtools view -Sb | samtools sort -@ {threads} -o temp.bam 
         samtools index temp.bam
         samtools coverage temp.bam > {output.coverage}
         mv temp.bam {output.bam}
@@ -73,9 +74,9 @@ rule anvio_database:
         fa=rules.anvio_reformat.output.fa,
         bam=rules.readmapping.output.bam,
     output:
-        contig_db="results/{sample}/04_anviodb/{sample}_contigs.db",
-        aux_db="results/{sample}/04_anviodb/{sample}_auxilary_data.db",
-        profile_db="results/{sample}/04_anviodb/{sample}_profile.db",
+        contig_db="results/{sample}/03_anvio_downstream/{sample}_contigs.db",
+        aux_db="results/{sample}/03_anvio_downstream/{sample}_auxilary_data.db",
+        profile_db="results/{sample}/03_anvio_downstream/{sample}_profile.db",
     log:
         "logs/anvio_database/{sample}.log",
     shadow:

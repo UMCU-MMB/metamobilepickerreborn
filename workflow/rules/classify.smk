@@ -3,14 +3,14 @@ rule plasclass:
     input:
         fa=rules.anvio_reformat.output.fa,
     output:
-        tsv="results/{sample}/05_plasclass/{sample}_plasclass.tsv",
+        tsv="results/{sample}/04_annotations/{sample}_plasclass.tsv",
     log:
         "logs/plasclass/{sample}.log",
     shadow:
         "shallow"
     conda:
         "../envs/classify.yaml"
-    threads: 8
+    threads: 4
     shell:
         """
         (
@@ -24,14 +24,14 @@ rule isescan:
     input:
         fa=rules.anvio_reformat.output.fa,
     output:
-        tsv="results/{sample}/05_isescan/{sample}_isescan.tsv",
+        tsv="results/{sample}/04_annotations/{sample}_isescan.tsv",
     log:
         "logs/isescan/{sample}.log",
     shadow:
         "shallow"
     conda:
         "../envs/classify.yaml"
-    threads: 8
+    threads: 4
     shell:
         """
         (
@@ -49,40 +49,19 @@ rule isescan:
         """
 
 
-rule prodigal:
-    input:
-        fa=rules.anvio_reformat.output.fa,
-    output:
-        fa="results/{sample}/05_prodigal/{sample}_prodigal.fa",
-        txt="results/{sample}/05_prodigal/{sample}_prodigal_coords.txt",
-    log:
-        "logs/prodigal/{sample}.log",
-    shadow:
-        "shallow"
-    conda:
-        "../envs/classify.yaml"
-    threads: 1
-    shell:
-        """
-        (
-        prodigal -i {input.fa} -p meta -d {output.fa} -f sco > {output.txt}
-        ) >{log} 2>&1
-        """
-
-
 rule deepvirfinder:
     input:
         fa=rules.anvio_reformat.output.fa,
         deepvir_dir="resources/",
     output:
-        tsv="results/{sample}/05_deepvirfinder/{sample}_deepvirfinder.tsv",
+        tsv="results/{sample}/04_annotations/{sample}_deepvirfinder.tsv",
     log:
         "logs/deepvirfinder/{sample}.log",
     shadow:
         "shallow"
     conda:
         "../envs/deepvirfinder.yaml"
-    threads: 8
+    threads: 4
     shell:
         """
         (
@@ -103,7 +82,7 @@ rule abricate:
     input:
         fa=rules.anvio_reformat.output.fa,
     output:
-        csv="results/{sample}/05_abricate/{sample}_resfinder.csv",
+        csv="results/{sample}/04_annotations/{sample}_resfinder.csv",
     log:
         "logs/abricate/{sample}.log",
     shadow:
@@ -127,8 +106,8 @@ rule combine_annotations:
         plasclass=rules.plasclass.output.tsv,
         resfinder=rules.abricate.output.csv,
     output:
-        filtered_json="results/{sample}/06_MGE/{sample}_MMPR_filtered.json",
-        unfiltered_json="results/{sample}/06_MGE/{sample}_MMPR_unfiltered.json",
+        filtered_json="results/{sample}/05_MGE/{sample}_MMPR_filtered.json",
+        unfiltered_json="results/{sample}/05_MGE/{sample}_MMPR_unfiltered.json",
     log:
         "logs/combine_annotations/{sample}.log",
     params:
@@ -152,3 +131,24 @@ rule combine_annotations:
                 --unfiltered {output.unfiltered_json}
         ) >{log} 2>&1
         """
+
+rule prodigal:
+    input:
+        fa=rules.anvio_reformat.output.fa,
+    output:
+        fa="results/{sample}/04_annotations/{sample}_prodigal.fa",
+        txt="results/{sample}/04_annotations/{sample}_prodigal_coords.txt",
+    log:
+        "logs/prodigal/{sample}.log",
+    shadow:
+        "shallow"
+    conda:
+        "../envs/classify.yaml"
+    threads: 1
+    shell:
+        """
+        (
+        prodigal -i {input.fa} -p meta -d {output.fa} -f sco > {output.txt}
+        ) >{log} 2>&1
+        """
+
