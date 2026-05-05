@@ -7,8 +7,11 @@ version = "0.1.0"
 
 [tasks]
 
+[tasks.fmt]
+cmd = ["bash", "resources/fmt.sh"]
+
 [dependencies]
-snakemake = ">=9.19.0,<10"
+snakemake = "==9.20.0"
 conda = ">=26.3.1,<27"
 pip = ">=26.0.1,<27"
 
@@ -17,3 +20,4 @@ snakemake-executor-plugin-slurm = ">=2.6.0, <3"
 snakefmt = ">=1.0.0, <2"
 yamllint = ">=1.38.0, <2"
 ruff = ">=0.15.10, <0.16"
+pylint = ">=4.0.5, <5"
