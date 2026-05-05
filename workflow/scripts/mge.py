@@ -111,30 +111,26 @@ def populate_contigs(contigs: defaultdict, cov_file: Path) -> defaultdict:
     return contigs
 
 
-def parse_plasclass(
-    contigs: defaultdict, file_path: Path, cutoff: float = 0.85
-) -> defaultdict:
+def parse_plasclass(contigs: defaultdict, file_path: Path) -> defaultdict:
     with open(file_path, "r", encoding="utf-8") as content:
         for line in content:
             line = line.strip().split("\t")
             contig_name = line[0]
             score = float(line[1])
-            if score >= cutoff:
-                contigs[contig_name]["plasmid_score"] = score
+            # filtering happens elsewhere
+            contigs[contig_name]["plasmid_score"] = score
     return contigs
 
 
-def parse_deepvirfinder(
-    contigs: defaultdict, file_path: Path, cutoff: float = 0.95
-) -> defaultdict:
+def parse_deepvirfinder(contigs: defaultdict, file_path: Path) -> defaultdict:
     with open(file_path, "r", encoding="utf-8") as content:
         content.readline()  # skip header
         for line in content:
             line = line.strip().split("\t")
             contig_name = line[0]
             score = float(line[3])
-            if score >= cutoff:
-                contigs[contig_name]["phage_score"] = score
+            # filtering happens elsewhere
+            contigs[contig_name]["phage_score"] = score
     return contigs
 
 
@@ -170,11 +166,20 @@ def parse_ise(contigs: defaultdict, file_path: Path) -> defaultdict:
             contig_name = line[0]
             ise_name = line[2]
             contigs[contig_name]["isescan_hits"][ise_name] = {
-                "start": line[3], "end": line[4], "strand": line[17], "type": line[21]}
+                "start": line[3],
+                "end": line[4],
+                "strand": line[17],
+                "type": line[21],
+            }
     return contigs
 
 
-def filter_contigs(contigs: defaultdict, amr_cutoff: int = 0) -> defaultdict:
+def filter_contigs(
+    contigs: defaultdict,
+    amr_cutoff: int = 0,
+    plasmid_cutoff: float = 0.85,
+    dpvf_cutoff: float = 0.95,
+) -> defaultdict:
     failed_contigs = []
     for key, value in contigs.items():
         plasmid_score = contigs[key]["plasmid_score"]
@@ -191,7 +196,11 @@ def filter_contigs(contigs: defaultdict, amr_cutoff: int = 0) -> defaultdict:
 
         if amr_count < amr_cutoff:
             failed_contigs.append(key)
-        elif plasmid_score is None and phage_score is None and ise_count == 0:
+        elif (
+            plasmid_score < plasmid_cutoff
+            and phage_score < dpvf_cutoff
+            and ise_count == 0
+        ):
             failed_contigs.append(key)
         elif ise_count == 1:
             # if there is only 1 IS the contig should contain atleast 200bp
@@ -215,18 +224,17 @@ def main():
 
     empty_contigs = defaultdict(make_contig)
     contigs_aln = populate_contigs(empty_contigs, args.coverage)
-    contigs_plasmid = parse_plasclass(
-        contigs_aln, args.plasclass, args.plasmid_cutoff)
-    contigs_phage = parse_deepvirfinder(
-        contigs_plasmid, args.deepvirfinder, args.phage_cutoff
-    )
+    contigs_plasmid = parse_plasclass(contigs_aln, args.plasclass)
+    contigs_phage = parse_deepvirfinder(contigs_plasmid, args.deepvirfinder)
     contigs_abricate = parse_abricate(contigs_phage, args.abricate)
     contigs_ise = parse_ise(contigs_abricate, args.isescan)
 
     with open(args.unfiltered, "w") as f:
         json.dump(contigs_ise, f, indent=4)
 
-    contigs_filtered = filter_contigs(contigs_ise, args.amr_cutoff)
+    contigs_filtered = filter_contigs(
+        contigs_ise, args.amr_cutoff, args.phage_cutoff, args.plasmid_cutoff
+    )
 
     with open(args.filtered, "w") as f:
         json.dump(contigs_filtered, f, indent=4)
