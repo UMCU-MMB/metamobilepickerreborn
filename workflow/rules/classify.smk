@@ -129,13 +129,13 @@ rule combine_annotations:
     output:
         filtered_json="results/{sample}/06_MGE/{sample}_MMPR_filtered.json",
         unfiltered_json="results/{sample}/06_MGE/{sample}_MMPR_unfiltered.json",
+    log:
+        "logs/combine_annotations/{sample}.log",
     params:
         snake_dir=workflow.basedir,
         deepvirf_cutoff=config["deepvirfinder_cutoff"],
         plasclass_cutoff=config["plasclass_cutoff"],
         uniq_amr_cutoff=config["uniq_amr_cutoff"],
-    log:
-        "logs/combine_annotations/{sample}.log",
     shell:
         """
         (

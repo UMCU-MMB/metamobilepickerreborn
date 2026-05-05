@@ -1,3 +1,4 @@
+---
 $schema: "https://json-schema.org/draft/2020-12/schema"
 description: an entry in the sample sheet
 properties:
@@ -9,7 +10,7 @@ properties:
     description: Path to directory containing hostile index
   plasclass_cutoff:
     type: number
-    description: cutoff value for plasclass 
+    description: cutoff value for plasclass
   deepvirfinder_cutoff:
     type: number
     description: cutoff value for deepvirfinder
@@ -19,4 +20,4 @@ required:
   - samplesheet
   - hostile_index
   - plasclass_cutoff
-  - deepvirfinder_cutoff 
+  - deepvirfinder_cutoff
