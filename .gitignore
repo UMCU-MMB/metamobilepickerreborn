@@ -4,7 +4,9 @@
 .cache*/*
 .pki*/*
 
-resources/*
+resources/abricate/*
+resources/DeepVirFinder/*
+resources/hostile/*
 workflow/envs/.*
 data/*
 benchmarks*/*
