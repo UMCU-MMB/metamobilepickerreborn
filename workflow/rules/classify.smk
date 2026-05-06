@@ -108,15 +108,15 @@ rule combine_annotations:
     output:
         filtered_json="results/{sample}/05_MGE/{sample}_MMPR_filtered.json",
         unfiltered_json="results/{sample}/05_MGE/{sample}_MMPR_unfiltered.json",
-        passed_contigs=temp("results/{sample}/05_MGE/{sample}_passed_contig_names.txt")
+        passed_contigs=temp("results/{sample}/05_MGE/{sample}_passed_contig_names.txt"),
     log:
         "logs/combine_annotations/{sample}.log",
+    threads: 1
     params:
         snake_dir=workflow.basedir,
         deepvirf_cutoff=config["deepvirfinder_cutoff"],
         plasclass_cutoff=config["plasclass_cutoff"],
         uniq_amr_cutoff=config["uniq_amr_cutoff"],
-    threads: 1
     shell:
         """
         (
@@ -141,7 +141,7 @@ rule extract_contigs:
         passed_contigs=rules.combine_annotations.output.passed_contigs,
         fa=rules.anvio_reformat.output.fa,
     output:
-        passed_fa="results/{sample}/05_MGE/{sample}_MMPR_filtered.fa"
+        passed_fa="results/{sample}/05_MGE/{sample}_MMPR_filtered.fa",
     log:
         "logs/extract_contigs/{sample}.log",
     shadow:
@@ -176,4 +176,3 @@ rule prodigal:
         prodigal -i {input.fa} -p meta -d {output.fa} -f sco > {output.txt}
         ) >{log} 2>&1
         """
-

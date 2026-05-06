@@ -45,6 +45,7 @@ rule hostile:
         ) >{log} 2>&1
         """
 
+
 rule fastqc:
     input:
         r1=branch(
@@ -58,15 +59,15 @@ rule fastqc:
             rules.hostile.output.r2,
         ),
     output:
-         r1_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r1_fastqc.zip"),
-         r2_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r2_fastqc.zip"),
+        r1_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r1_fastqc.zip"),
+        r2_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r2_fastqc.zip"),
+    log:
+        "logs/fastqc/{sample}_{stage}.log",
     shadow:
         "minimal"
     conda:
         "../envs/qc.yaml"
     threads: 4
-    log:
-        "logs/fastqc/{sample}_{stage}.log",
     shell:
         """
         (
@@ -81,4 +82,3 @@ rule fastqc:
         mv "${{name_r2}}_fastqc.zip" {output.r2_zip}
         ) >{log} 2>&1
         """
-

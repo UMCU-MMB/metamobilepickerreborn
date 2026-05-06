@@ -245,7 +245,7 @@ def main():
     with open(args.filtered, "w") as f:
         json.dump(contigs_filtered, f, indent=4)
 
-    with open(args.contigs_out, 'w') as f:
+    with open(args.contigs_out, "w") as f:
         for contig_id in list(contigs_filtered.keys()):
             f.write(f"{contig_id}\n")
 
