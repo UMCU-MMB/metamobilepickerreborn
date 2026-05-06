@@ -1,0 +1,9 @@
+
+title: MetaMobilePickerReborn
+
+log_filesize_limit: 200000000000
+skip_versions_section: true
+
+run_modules:
+  - fastqc
+  - samtools
