@@ -36,7 +36,7 @@ rule anvio_reformat:
     shell:
         """
         (
-        anvi-script-reformat-fasta --simplify-names -o {output.fa} -r {output.fa_keys} -l 1000 {input.fa}
+        anvi-script-reformat-fasta --simplify-names --prefix {wildcards.sample} -o {output.fa} -r {output.fa_keys} -l 1000 {input.fa}
         ) >{log} 2>&1
         """
 
