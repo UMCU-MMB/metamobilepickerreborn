@@ -70,6 +70,12 @@ def parse_args(argv=None) -> argparse.Namespace:
         type=str,
         required=True,
     )
+    parser.add_argument(
+        "--contigs_out",
+        help="name for output file containing passed contigs name",
+        type=str,
+        required=True,
+    )
 
     return parser.parse_args(argv)
 
@@ -238,6 +244,10 @@ def main():
 
     with open(args.filtered, "w") as f:
         json.dump(contigs_filtered, f, indent=4)
+
+    with open(args.contigs_out, 'w') as f:
+        for contig_id in list(contigs_filtered.keys()):
+            f.write(f"{contig_id}\n")
 
 
 if __name__ == "__main__":

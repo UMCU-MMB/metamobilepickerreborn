@@ -21,6 +21,7 @@ rule all:
                 "results/{sample}/01_qc/{sample}_clean_r2.fq.gz",
                 "results/{sample}/03_anvio_downstream/{sample}_contigs.db",
                 "results/{sample}/05_MGE/{sample}_MMPR_filtered.json",
+                "results/{sample}/05_MGE/{sample}_MMPR_filtered.fa",
                 "results/multiqc/multiqc.html",
             ],
             sample=SAMPLES,
