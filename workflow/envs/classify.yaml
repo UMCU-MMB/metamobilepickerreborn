@@ -7,3 +7,4 @@ dependencies:
 - plasclass >=0.1.1,<0.2
 - prodigal >=2.6.3,<3
 - isescan >=1.7.3,<2
+- seqkit 2.13.0
