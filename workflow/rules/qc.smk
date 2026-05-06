@@ -58,7 +58,8 @@ rule fastqc:
             rules.hostile.output.r2,
         ),
     output:
-         fqc_zip="results/{sample}/01_qc/{sample}_{stage}_fastqc.zip",
+         r1_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r1_fastqc.zip"),
+         r2_zip=temp("results/{sample}/01_qc/{sample}_{stage}_r2_fastqc.zip"),
     shadow:
         "minimal"
     conda:
@@ -69,15 +70,15 @@ rule fastqc:
     shell:
         """
         (
-        fastqc {input.r1} {input.r2} --threads {threads} --outdir ."
+        fastqc {input.r1} {input.r2} --threads {threads} --outdir .
 
-        base_r1=$(basename "{input.r1}")
-        name_r1=$(echo "${base_r1%%.fastq.gz}" | sed -E 's/\.fq\.gz$//)'
-        base_r2=$(basename "{input.r2}")
-        name_r2=$(echo "${base_r2%%.fastq.gz}" | sed -E 's/\.fq\.gz$//)'
+        base_r1=$(basename {input.r1})
+        name_r1=$(echo "${{base_r1}}" | sed -E 's/\\.(fastq|fq)\\.gz$//')
+        base_r2=$(basename {input.r2})
+        name_r2=$(echo "${{base_r2}}" | sed -E 's/\\.(fastq|fq)\\.gz$//')
 
-        mv ${name_r1}_fastq.zip {output.r1}
-        mv ${name_r2}_fastq.zip {output.r2}
+        mv "${{name_r1}}_fastqc.zip" {output.r1_zip}
+        mv "${{name_r2}}_fastqc.zip" {output.r2_zip}
         ) >{log} 2>&1
         """
 

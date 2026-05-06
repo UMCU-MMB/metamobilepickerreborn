@@ -21,6 +21,7 @@ rule all:
                 "results/{sample}/01_qc/{sample}_clean_r2.fq.gz",
                 "results/{sample}/03_anvio_downstream/{sample}_contigs.db",
                 "results/{sample}/05_MGE/{sample}_MMPR_filtered.json",
+                "results/multiqc/multiqc.html",
             ],
             sample=SAMPLES,
         ),
@@ -30,6 +31,9 @@ rule multiqc:
     input:
         collect(
             [
+                "results/{sample}/01_qc/{sample}_{stage}_r1_fastqc.zip",
+                "results/{sample}/01_qc/{sample}_{stage}_r2_fastqc.zip",
+                "results/{sample}/02_assembly/{sample}_coverage.tsv",
             ],
             sample=SAMPLES,
             stage=["pre_QC", "post_QC"],
@@ -43,5 +47,5 @@ rule multiqc:
     log:
         "logs/multiqc/multiqc.log",
     wrapper:
-        "v7.9.0/bio/multiqc"
+        "v9.4.2/bio/multiqc"
 
