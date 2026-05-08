@@ -1,5 +1,7 @@
 # MetaMobilePickerReborn 
 
+<img src="docs/images/MMP_logo_reborn.png" width="150px" style="display: block; margin: auto;" />
+
 A ground-up rewrite of MetaMobilePicker
 
 ## Installation
@@ -32,7 +34,7 @@ samplesheet: "config/sampleheet.csv"
 ...
 ```
 
-### configuration file
+### Configuration file
 
 Parameters and other requirements can or must be specified in the `config/config.yaml`.
 
@@ -51,16 +53,16 @@ The `uniq_amr_cutoff` refers to the minimum number of genes detected by abricate
 
 ## Running the pipeline
 
-The pipeline has two preconfigured profiles. One for local runs and the other for use on HPC systems with SLURM schedulers.
+The pipeline has two preconfigured profiles. One for local runs and the other for use on HPC systems with SLURM schedulers. The Pixi environment comes with the Snakemake SLURM plugin pre-installed. The local profile will work out of the box. The SLURM profile will likely need to be tweaked to work with your exact cluster environment. As a user you can add plugins or profiles for other schedulers to fit the needs of you cluster environment. Other executor plugins can be found in the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/index.html). Refer to the [Snakemake profile docs](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) for instructions on creating your own custom profile.
 
 When inside the cloned repository:
 ```bash
-pixi shell  ## To activate the snakemake environment
+# First activate the Pixi env
+pixi shell
 
-# To run locally:
+# Then to run the pipeline locally:
 snakemake -j unlimited --workflow-profile workflow/profiles/local
-# To submit jobs through SLURM:
+# Or to run the pipeline by submitting jobs through SLURM:
 snakemake -j unlimited --workflow-profile workflow/profiles/slurm
 ```
-
 
