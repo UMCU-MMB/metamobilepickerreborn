@@ -1,12 +1,12 @@
 # MetaMobilePickerReborn 
 
-<img src="docs/images/MMP_logo_reborn.png" width="150px" style="display: block; margin: auto;" />
+<img src="docs/images/MMP_logo_reborn.png" width="250px" style="display: block; margin: auto;" />
 
-A ground-up rewrite of MetaMobilePicker
+A ground-up rewrite of MetaMobilePicker.
 
 ## Installation
 
-The repo provides a pixi.toml that contains all dependencies to run Snakemake. To install pixi refer to their installation [guide](https://pixi.prefix.dev/latest/installation/).
+The repo provides a `pixi.toml` that contains all dependencies to run Snakemake. To install pixi refer to their installation [guide](https://pixi.prefix.dev/latest/installation/).
 
 ```bash
 git clone https://gitlab.com/mmb-umcu/metamobilepickerreborn.git
@@ -53,7 +53,7 @@ The `uniq_amr_cutoff` refers to the minimum number of genes detected by abricate
 
 ## Running the pipeline
 
-The pipeline has two preconfigured profiles. One for local runs and the other for use on HPC systems with SLURM schedulers. The Pixi environment comes with the Snakemake SLURM plugin pre-installed. The local profile will work out of the box. The SLURM profile will likely need to be tweaked to work with your exact cluster environment. As a user you can add plugins or profiles for other schedulers to fit the needs of you cluster environment. Other executor plugins can be found in the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/index.html). Refer to the [Snakemake profile docs](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) for instructions on creating your own custom profile.
+The pipeline has two pre-configured profiles. One for local runs and the other for use on HPC systems with SLURM schedulers. The Pixi environment comes with the Snakemake SLURM plugin pre-installed. The local profile will work out of the box. The SLURM profile will likely need to be tweaked to work with your exact cluster environment. As a user you can add plugins or profiles for other schedulers to fit the needs of you cluster environment. Other executor plugins can be found in the [Snakemake plugin catalog](https://snakemake.github.io/snakemake-plugin-catalog/index.html). Refer to the [Snakemake profile docs](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) for instructions on creating your own custom profile.
 
 When inside the cloned repository:
 ```bash
