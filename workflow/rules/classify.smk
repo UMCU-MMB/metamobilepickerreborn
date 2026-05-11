@@ -6,6 +6,8 @@ rule plasclass:
         tsv="results/{sample}/04_annotations/{sample}_plasclass.tsv",
     log:
         "logs/plasclass/{sample}.log",
+    benchmark:
+        "benchmarks/plasclass/{sample}.tsv"
     shadow:
         "shallow"
     conda:
@@ -27,11 +29,13 @@ rule isescan:
         tsv="results/{sample}/04_annotations/{sample}_isescan.tsv",
     log:
         "logs/isescan/{sample}.log",
+    benchmark:
+        "benchmarks/isescan/{sample}.tsv"
     shadow:
         "shallow"
     conda:
         "../envs/classify.yaml"
-    threads: 4
+    threads: 32
     shell:
         """
         (
@@ -57,11 +61,13 @@ rule deepvirfinder:
         tsv="results/{sample}/04_annotations/{sample}_deepvirfinder.tsv",
     log:
         "logs/deepvirfinder/{sample}.log",
+    benchmark:
+        "benchmarks/deepvirfinder/{sample}.tsv"
     shadow:
         "shallow"
     conda:
         "../envs/deepvirfinder.yaml"
-    threads: 4
+    threads: 32
     shell:
         """
         (

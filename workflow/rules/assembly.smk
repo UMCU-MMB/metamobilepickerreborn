@@ -6,11 +6,13 @@ rule metaspades:
         fa=temp("results/{sample}/02_assembly/{sample}.fa"),
     log:
         "logs/metaspades/{sample}.log",
+    benchmark:
+        "benchmarks/metaspades/{sample}.tsv"
     shadow:
         "shallow"
     conda:
         "../envs/assembly.yaml"
-    threads: 16
+    threads: 32
     shell:
         """
         (
@@ -51,6 +53,8 @@ rule readmapping:
         coverage=temp("results/{sample}/02_assembly/{sample}_coverage.tsv"),
     log:
         "logs/readmapping/{sample}.log",
+    benchmark:
+        "benchmarks/readmapping/{sample}.tsv"
     shadow:
         "shallow"
     conda:
@@ -79,11 +83,13 @@ rule anvio_database:
         profile_db="results/{sample}/03_anvio_downstream/{sample}_profile.db",
     log:
         "logs/anvio_database/{sample}.log",
+    benchmark:
+        "benchmarks/anvio_database/{sample}.tsv"
     shadow:
         "shallow"
     conda:
         "../envs/anvio.yaml"
-    threads: 16
+    threads: 32
     shell:
         """
         (

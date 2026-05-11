@@ -29,6 +29,8 @@ rule hostile:
         r2="results/{sample}/01_qc/{sample}_clean_r2.fq.gz",
     log:
         "logs/hostile/{sample}.log",
+    benchmark:
+        "benchmarks/hostile/{sample}.tsv"
     shadow:
         "shallow"
     conda:

@@ -18,6 +18,26 @@ scheduler: greedy
 use-conda: true
 
 set-resources:
-  fastp:
-    mem: "2G"
-    runtime: "30m"
+  hostile:
+    mem: "16G"
+    runtime: "4h"
+  metaspades:
+    mem: "100G"
+    runtime: "16h"
+  readmapping:
+    mem: "16G"
+    runtime: "4h"
+  anvio_database:
+    mem: "100G"
+    runtime: "8h"
+    gres: "tmpspace:100000" 
+  plasclass:
+    mem: "100G"
+    runtime: "8h"
+  deepvirfinder:
+    mem: "32G"
+    runtime: "16h"
+  isescan:
+    mem: "100G"
+    runtime: "8h"
+
