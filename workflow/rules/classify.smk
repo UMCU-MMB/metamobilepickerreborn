@@ -153,7 +153,7 @@ rule extract_contigs:
     shadow:
         "minimal"
     conda:
-        "../envs/classify.yaml"
+        "../envs/assembly.yaml"
     threads: 1
     shell:
         """
