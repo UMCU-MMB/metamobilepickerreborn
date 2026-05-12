@@ -79,8 +79,8 @@ rule anvio_database:
         bam=rules.readmapping.output.bam,
     output:
         contig_db="results/{sample}/03_anvio_downstream/{sample}_contigs.db",
-        aux_db="results/{sample}/03_anvio_downstream/{sample}_auxilary_data.db",
-        profile_db="results/{sample}/03_anvio_downstream/{sample}_profile.db",
+        aux_db="results/{sample}/03_anvio_downstream/AUXILIARY-DATA.db",
+        profile_db="results/{sample}/03_anvio_downstream/PROFILE.db",
     log:
         "logs/anvio_database/{sample}.log",
     benchmark:
