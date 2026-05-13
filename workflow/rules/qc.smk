@@ -15,7 +15,7 @@ rule fastp:
     shell:
         """
         (
-        fastp --in1 {input.r1} --out1 {output.r1} --in2 {input.r2} --out2 {output.r2} --thread {threads}
+        fastp --in1 {input.r1} --out1 {output.r1} --in2 {input.r2} --out2 {output.r2} --thread {threads} --dedup --dup_calc_accuracy 6
         ) >{log} 2>&1
         """
 

@@ -18,6 +18,9 @@ scheduler: greedy
 use-conda: true
 
 set-resources:
+  fastp:
+    mem: "32G"
+    time: "2h"
   hostile:
     mem: "16G"
     runtime: "4h"
