@@ -18,7 +18,7 @@ scheduler: greedy
 use-conda: true
 
 set-resources:
-  fastp:
+  clumpify:
     mem: "32G"
     time: "2h"
   hostile:
