@@ -26,7 +26,7 @@ rule anvio_reformat:
     input:
         fa=rules.metaspades.output.fa,
     output:
-        fa=temp("results/{sample}/02_assembly/{sample}_re.fa"),
+        fa="results/{sample}/02_assembly/{sample}_re.fa",
         fa_keys="results/{sample}/02_assembly/{sample}_keys.tsv",
     log:
         "logs/anvio_reformat/{sample}.log",
