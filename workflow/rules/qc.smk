@@ -2,7 +2,7 @@ rule clumpify:
     input:
         r1=lookup(query="sample_name == '{sample}'", within=samples, cols="r1"),
         r2=lookup(query="sample_name == '{sample}'", within=samples, cols="r2"),
-        bbtools="resources/bbmap",
+        bbtools="resources",
     output:
         r1=temp("results/{sample}/01_qc/{sample}_dedupe_r1.fq.gz"),
         r2=temp("results/{sample}/01_qc/{sample}_dedupe_r2.fq.gz"),
@@ -16,7 +16,7 @@ rule clumpify:
     shell:
         """
         (
-        {input.bbtools}/clumpify.sh \
+        {input.bbtools}/bbmap/clumpify.sh \
                 in={input.r1} in2={input.r2} \
                 out={output.r1} out2={output.r2} \
                 dedupe=t subs=2 optical=f -eoom\

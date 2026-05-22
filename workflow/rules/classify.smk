@@ -56,7 +56,7 @@ rule isescan:
 rule deepvirfinder:
     input:
         fa=rules.anvio_reformat.output.fa,
-        deepvir_dir="resources/",
+        deepvir_dir="resources",
     output:
         tsv="results/{sample}/04_annotations/{sample}_deepvirfinder.tsv",
     log:
