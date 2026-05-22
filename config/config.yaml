@@ -1,8 +1,6 @@
 ---
 samplesheet: "config/alarum_p30.csv"
-
 hostile_index: "/hpc/dla_mm/dbayraktar/data/projects/mmpr/resources/human-t2t-hla/human-t2t-hla"
-
 plasclass_cutoff: 0.8
 deepvirfinder_cutoff: 0.95
 uniq_amr_cutoff: 0
